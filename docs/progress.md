@@ -14,3 +14,13 @@ The initial standalone Verilator smoke test passed after adding the macOS SDK C+
 ## Next
 
 Draft the transaction contract, including write acknowledgments, response stalls and reset. Sketch the data paths and plan FIFO boundary tests before writing RTL.
+
+## Day 1 closeout
+
+- Completed all ten sections of the [baseline architecture](architecture.md), including the data path sketch, transaction contract, reset rules and FIFO verification plan.
+- Key distinction learned: FIFO acceptance queues a request, bank acceptance sets busy and response acceptance clears busy. A stalled bank response must retain its destination and data.
+- Review findings addressed: the FIFO holds 49 bits per entry, wraparound depends on depth, and output stability needs an explicit assertion. No RTL bugs have been observed because implementation has not started.
+- Passed the Verilator toolchain smoke test. No functional, coverage or performance results yet.
+- Schedule: Day 1 scope complete. The December 24 start is two days behind the revised December 22 plan.
+- Day 2: independently design and write the synchronous FIFO. Check reset, stalls, ordering, simultaneous full replacement and wraparound at depths 8 and 6. Confirm old-head behavior on a same-address transfer.
+- Later: extend the FIFO test plan to system-level checks for arbitration, response routing and memory ordering.
